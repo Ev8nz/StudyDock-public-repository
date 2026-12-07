@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="StudyDock is a free, offline-friendly study workspace for notes, flashcards, quizzes, and planning.">
+  <title>StudyDock — Make learning stick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="StudyDock home"><span class="brand-mark">S</span><span>study<span class="brand-light">dock</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="notes"><span>▤</span> My notes</button>
+        <button class="nav-item" data-view="flashcards"><span>▧</span> Flashcards</button>
+        <button class="nav-item" data-view="quiz"><span>⌁</span> Quick quiz</button>
+        <button class="nav-item" data-view="planner"><span>▦</span> Study planner</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><span class="status-dot"></span> Saved on this device</div>
+        <p>Small steps. Stronger understanding.</p>
+        <a href="README.md" class="side-link">About StudyDock ↗</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="date-label">YOUR LEARNING SPACE</div><div class="top-title" id="page-title">Overview</div></div>
+        <div class="top-actions"><span class="local-tag">LOCAL FIRST</span><button class="avatar" aria-label="Your profile">S</button></div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+      <footer class="footer"><span>StudyDock <span id="year"></span></span><span>Built for focused learning · Your data stays on this device</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="note-dialog" class="modal">
+    <form id="note-form" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">YOUR LIBRARY</div><h2 id="note-modal-title">New note</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Note title<input id="note-title" maxlength="90" required placeholder="e.g. Photosynthesis"></label>
+      <label>Subject<input id="note-subject" maxlength="40" placeholder="e.g. Biology"></label>
+      <label>What do you want to remember?<textarea id="note-body" rows="7" required placeholder="Write your explanation, key facts, or questions..."></textarea></label>
+      <div class="modal-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="save-note" value="default">Save note</button></div>
+    </form>
+  </dialog>
+  <script src="src/app.js"></script>
+</body>
+</html>
